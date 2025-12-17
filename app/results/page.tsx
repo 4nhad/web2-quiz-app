@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function ResultsPage() {
+function ResultsInner() {
   const sp = useSearchParams();
   const quiz = sp.get("quiz") ?? "";
   const score = sp.get("score") ?? "0";
@@ -12,6 +13,7 @@ export default function ResultsPage() {
   return (
     <main style={{ maxWidth: 720, margin: "40px auto", padding: 16 }}>
       <h1 style={{ fontSize: 32, marginBottom: 10 }}>Results</h1>
+
       <p style={{ fontSize: 18, marginBottom: 20 }}>
         You scored <strong>{score}</strong> out of <strong>{total}</strong>.
       </p>
@@ -44,5 +46,19 @@ export default function ResultsPage() {
         </Link>
       </div>
     </main>
+  );
+}
+
+export default function ResultsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main style={{ maxWidth: 720, margin: "40px auto", padding: 16 }}>
+          <h1>Loading results...</h1>
+        </main>
+      }
+    >
+      <ResultsInner />
+    </Suspense>
   );
 }
